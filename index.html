@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awa Ayuningtyas - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(248, 187, 208, 0.2);
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #e91e63;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .hamburger-btn:hover {
+            color: #c2185b;
+            transform: scale(1.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e91e63;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logo:hover {
+            color: #c2185b;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #e91e63;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #e91e63;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background: #f8bbd0;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #e91e63;
+            transform: scale(1.05);
+        }
+
+        /* Contact Sidebar */
+        .contact-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+            padding: 2rem;
+            transition: right 0.4s ease;
+            z-index: 2000;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-sidebar.active {
+            right: 0;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            right: -300px;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+            padding: 2rem;
+            transition: right 0.4s ease;
+            z-index: 1500;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .close-menu-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #e91e63;
+            cursor: pointer;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 0;
+            margin-top: 3rem;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            font-size: 1.2rem;
+            display: block;
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .mobile-nav-menu a:hover {
+            background: rgba(255,255,255,0.5);
+            color: #e91e63;
+        }
+
+        .mobile-contact-btn {
+            background: #f8bbd0;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.2rem;
+            width: 100%;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .mobile-contact-btn:hover {
+            background: #e91e63;
+        }
+
+        /* Sub Menu */
+        .sub-menu {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+            padding: 2rem;
+            transition: right 0.4s ease;
+            z-index: 1600;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .sub-menu.active {
+            right: 0;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #e91e63;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            color: #c2185b;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #e91e63;
+            cursor: pointer;
+        }
+
+        .contact-sidebar h2 {
+            font-family: 'Playfair Display', serif;
+            color: #e91e63;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #c2185b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Section Base */
+        section {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Home Section */
+        #home {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #fce4ec 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .home-content {
+            flex: 1;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .home-content h3 {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .home-content h2 {
+            font-size: 1rem;
+            color: #e91e63;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .home-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .home-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background: #c2185b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
+        }
+
+        .cta-btn:active {
+            transform: translateY(-1px) scale(0.98);
+            transition: all 0.1s ease;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icons a {
+            color: #e91e63;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #c2185b;
+            transform: translateY(-3px);
+        }
+
+        .home-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 1s ease;
+        }
+
+        .image-frame {
+            width: 400px;
+            height: 600px;
+            background: linear-gradient(135deg, #e91e63, #f8bbd0);
+            border-radius: 200px 50px 200px 50px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.3);
+            position: relative;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* About Section */
+        #about {
+            background: linear-gradient(to bottom, #fff 0%, #fce4ec 100%);
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-image {
+            flex: 1;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .about-content {
+            flex: 1;
+            animation: fadeInRight 1s ease;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .about-content h3 {
+            font-size: 1.5rem;
+            color: #f8bbd0;
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            color: #666;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 2rem;
+        }
+
+        .hobbies {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .hobby-tag {
+            padding: 0.5rem 1.5rem;
+            background: #f8bbd0;
+            color: white;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border-left: 4px solid #e91e63;
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: linear-gradient(to bottom, #fce4ec 0%, #fff 100%);
+            flex-direction: column;
+        }
+
+        .skills-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .skills-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .skills-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 4rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(248, 187, 208, 0.3);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.3);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            color: #e91e63;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .skill-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .skills-quote {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #e91e63;
+            font-style: italic;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+            border-radius: 20px;
+            max-width: 800px;
+        }
+
+        .skills-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(248, 187, 208, 0.3);
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.4);
+        }
+
+        /* Timeline Section */
+        #timeline {
+            background: linear-gradient(to bottom, #fff 0%, #fce4ec 100%);
+            flex-direction: column;
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-image {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .timeline-image-frame {
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #e91e63, #f8bbd0);
+            border-radius: 150px 50px 150px 50px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.3);
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: linear-gradient(to bottom, #fce4ec 0%, #fff 100%);
+            flex-direction: column;
+        }
+
+        .experience-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .experience-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #e91e63;
+            margin-bottom: 1rem;
+        }
+
+        .experience-header p {
+            color: #666;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .experience-timeline {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #f8bbd0, #e91e63);
+            border-radius: 2px;
+        }
+
+        .experience-item {
+            position: relative;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .experience-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(248, 187, 208, 0.3);
+            width: calc(50% - 40px);
+            position: relative;
+        }
+
+        .experience-item:nth-child(odd) .experience-content {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .experience-item:nth-child(even) .experience-content {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .experience-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e91e63, #f8bbd0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        .experience-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: #e91e63;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .experience-role {
+            color: #f8bbd0;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-year {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .experience-quote {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #e91e63;
+            font-style: italic;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8bbd0, #fce4ec);
+            border-radius: 20px;
+            max-width: 800px;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .contact-btn {
+                display: none;
+            }
+
+            #home {
+                flex-direction: column-reverse;
+            }
+
+            #about {
+                flex-direction: column;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .experience-timeline::before {
+                left: 30px;
+            }
+
+            .experience-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+
+            .experience-icon {
+                left: 30px;
+            }
+
+            .contact-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="scrollToSection('home')">AwwaaDesign</div>
+        <ul class="nav-menu">
+            <li><a href="#about" onclick="scrollToSection('about')">About Me</a></li>
+            <li><a href="#timeline" onclick="scrollToSection('timeline')">Timeline</a></li>
+            <li><a href="#skills" onclick="scrollToSection('skills')">Skills</a></li>
+            <li><a href="#experience" onclick="scrollToSection('experience')">Experience</a></li>
+            <button class="contact-btn" onclick="toggleContact()">
+                <i class="fa-solid fa-envelope"></i>
+            </button>
+        </ul>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <ul class="mobile-nav-menu">
+            <li><a href="#about" onclick="scrollToSection('about'); toggleMobileMenu();">About Me</a></li>
+            <li><a href="#timeline" onclick="scrollToSection('timeline'); toggleMobileMenu();">Timeline</a></li>
+            <li><a href="#skills" onclick="scrollToSection('skills'); toggleMobileMenu();">Skills</a></li>
+            <li><a href="#experience" onclick="scrollToSection('experience'); toggleMobileMenu();">Experience</a></li>
+            <li><button class="mobile-contact-btn" onclick="toggleSubMenu()">
+                <i class="fa-solid fa-envelope"></i> Contact
+            </button></li>
+        </ul>
+    </div>
+
+    <!-- Sub Menu (Contact Layer) -->
+    <div class="sub-menu" id="subMenu">
+        <button class="back-btn" onclick="toggleSubMenu()">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+        <h2>Get In Touch</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="Nama Anda" required>
+            <input type="email" placeholder="Email Anda" required>
+            <textarea placeholder="Pesan Anda" required></textarea>
+            <button type="submit" class="submit-btn">Kirim Pesan</button>
+        </form>
+    </div>
+
+    <!-- Contact Sidebar -->
+    <div class="contact-sidebar" id="contactSidebar">
+        <button class="close-btn" onclick="toggleContact()">
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <h2>Get In Touch</h2>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="Nama Anda" required>
+            <input type="email" placeholder="Email Anda" required>
+            <textarea placeholder="Pesan Anda" required></textarea>
+            <button type="submit" class="submit-btn">Kirim Pesan</button>
+        </form>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="home-content">
+            <h3>My Personal Profile</h3>
+            <h2>HI, I'M</h2>
+            <h1>Awa Ayuningtyas</h1>
+            <p>Saya adalah seorang desainer dan ilustrator yang passionate dalam menciptakan visual yang menarik dan bermakna. Dengan keahlian di berbagai tools desain, saya siap membantu mewujudkan ide-ide kreatif Anda menjadi karya yang luar biasa.</p>
+            <a href="#about" class="cta-btn" onclick="scrollToSection('about')">Learn More</a>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="home-image">
+            <div class="image-frame">
+                <img src="punya acha.jpg" alt="awa">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-image">
+            <div class="image-frame">
+                <img src="download.jpg" alt="About Reva">
+            </div>
+        </div>
+        <div class="about-content">
+            <h2>Welcome</h2>
+            <h3>About Me</h3>
+            <p>Saya adalah desainer grafis dan ilustrator yang percaya bahwa setiap desain memiliki kekuatan untuk menceritakan kisah. Dengan pengalaman di berbagai proyek kreatif, saya menggabungkan kreativitas dan teknologi untuk menciptakan visual yang tidak hanya indah tapi juga efektif dalam menyampaikan pesan.</p>
+            <div class="hobbies">
+                <span class="hobby-tag">Sketching</span>
+                <span class="hobby-tag">Digital Art</span>
+                <span class="hobby-tag">Photography</span>
+            </div>
+            <div class="quote-box">
+                "Desain bukan hanya tentang bagaimana sesuatu terlihat, tapi bagaimana sesuatu bekerja dan membuat orang merasa."
+            </div>
+            <a href="#timeline" class="cta-btn" onclick="scrollToSection('timeline')">View Timeline</a>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <div class="timeline-header">
+            <h2>My Creative Journey</h2>
+            <p>Setiap langkah adalah bagian dari evolusi kreativitas saya</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-image">
+                    <div class="timeline-image-frame">
+                        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=300&h=400&fit=crop" alt="First Drawing">
+                    </div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Mulai Menggambar</h3>
+                    <p>Masa kecil yang penuh dengan imajinasi. Di sini saya mulai mengenal dunia seni dengan coretan-coretan pertama, mengembangkan kreativitas melalui gambar-gambar sederhana, dan menemukan passion dalam menciptakan sesuatu yang indah.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-image">
+                    <div class="timeline-image-frame">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=300&h=400&fit=crop" alt="Digital Tools">
+                    </div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Belajar Tools Digital</h3>
+                    <p>Periode transisi ke dunia digital. Saya mulai belajar Adobe Photoshop dan Illustrator, menggabungkan keterampilan manual dengan teknologi, serta membangun fondasi untuk karir sebagai desainer profesional.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-image">
+                    <div class="timeline-image-frame">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=300&h=400&fit=crop" alt="First Project">
+                    </div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Proyek Desain Pertama</h3>
+                    <p>Masa eksplorasi dan penemuan jati diri. Di sini saya mulai mengerjakan proyek-proyek desain pertama, belajar tentang branding dan identitas visual, serta mengembangkan kemampuan dalam menciptakan solusi kreatif.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-image">
+                    <div class="timeline-image-frame">
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=300&h=400&fit=crop" alt="Freelance">
+                    </div>
+                </div>
+                <div class="timeline-content">
+                    <h3>Perjalanan Freelance</h3>
+                    <p>Periode yang penuh dengan tantangan dan pertumbuhan. Di masa ini saya aktif di platform freelance, berkolaborasi dengan berbagai klien, mengasah kemampuan komunikasi, dan membangun portofolio yang solid.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="skills-header">
+            <h2>My Design Skills & Expertise</h2>
+            <p>Setiap keterampilan adalah perjalanan untuk menjadi versi terbaik dari diri sendiri</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-image"></i></div>
+                <h3>Adobe Photoshop</h3>
+                <p>Mastering photo editing, digital art creation, and visual manipulation with professional precision</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-vector-square"></i></div>
+                <h3>Adobe Illustrator</h3>
+                <p>Creating vector graphics, logos, and illustrations with scalable and clean designs</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>Figma</h3>
+                <p>Designing user interfaces and collaborative prototyping for modern digital experiences</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-copyright"></i></div>
+                <h3>Branding & Logo Design</h3>
+                <p>Crafting memorable brand identities that tell stories and connect with audiences</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-share"></i></div>
+                <h3>Social Media Design</h3>
+                <p>Creating engaging visual content for social platforms that drives interaction and growth</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-desktop"></i></div>
+                <h3>UI Design</h3>
+                <p>Designing intuitive user interfaces that balance aesthetics with functionality</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-paint-brush"></i></div>
+                <h3>Illustration (Manual/Digital)</h3>
+                <p>Bringing ideas to life through both traditional and digital illustration techniques</p>
+            </div>
+        </div>
+
+        <div class="skills-quote">
+            "Setiap desain punya cerita — dan setiap cerita dimulai dari imajinasi yang penuh inspirasi."
+        </div>
+
+        <div class="skills-gallery">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&h=300&fit=crop" alt="Design Workspace"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=300&fit=crop" alt="Logo Design"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop" alt="Illustration"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=400&h=300&fit=crop" alt="UI Design"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&h=300&fit=crop" alt="Branding"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&h=300&fit=crop" alt="Digital Art"></div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="experience-header">
+            <h2>My Professional Experiences</h2>
+            <p>Setiap pengalaman mengajarkanku arti kreativitas dan kolaborasi</p>
+        </div>
+
+        <div class="experience-timeline">
+            <div class="experience-item">
+                <div class="experience-icon">
+                    <i class="fa-solid fa-copyright"></i>
+                </div>
+                <div class="experience-content">
+                    <h3>Proyek Desain Logo</h3>
+                    <p class="experience-role">Freelance Designer</p>
+                    <p class="experience-year">2022 - Present</p>
+                    <p>Menciptakan identitas visual yang kuat untuk berbagai brand, mulai dari konsep hingga finalisasi. Fokus pada branding yang autentik dan memorable yang mencerminkan nilai-nilai klien.</p>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-icon">
+                    <i class="fa-solid fa-share"></i>
+                </div>
+                <div class="experience-content">
+                    <h3>Poster, Banner & Instagram Content</h3>
+                    <p class="experience-role">Social Media Designer</p>
+                    <p class="experience-year">2021 - Present</p>
+                    <p>Mendesain konten visual untuk platform sosial media, termasuk poster event, banner promosi, dan feed Instagram yang engaging. Mengoptimalkan visual untuk meningkatkan engagement dan brand awareness.</p>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-icon">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="experience-content">
+                    <h3>Kolaborasi dengan Brand Kecil/UMKM</h3>
+                    <p class="experience-role">Brand Collaborator</p>
+                    <p class="experience-year">2020 - Present</p>
+                    <p>Berkolaborasi dengan usaha kecil dan menengah untuk mengembangkan identitas visual mereka. Membantu UMKM membangun brand yang profesional dan kompetitif di pasar lokal.</p>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="experience-content">
+                    <h3>Freelance Marketplace</h3>
+                    <p class="experience-role">Platform Freelancer</p>
+                    <p class="experience-year">2019 - Present</p>
+                    <p>Aktif di platform seperti Fiverr, Upwork, dan Sribulancer. Menangani berbagai proyek desain, membangun reputasi melalui ulasan positif, dan mengembangkan jaringan profesional di industri kreatif.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="experience-quote">
+            "Pengalaman bukan tentang seberapa banyak yang kita lakukan, tapi seberapa besar kita belajar dari setiap proyek kreatif."
+        </div>
+    </section>
+
+    <script>
+        // Toggle Contact Sidebar
+        function toggleContact() {
+            const sidebar = document.getElementById('contactSidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Toggle Sub Menu
+        function toggleSubMenu() {
+            const subMenu = document.getElementById('subMenu');
+            subMenu.classList.toggle('active');
+        }
+
+        // Smooth Scroll with easing
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                smoothScrollTo(element, 1000);
+            }
+        }
+
+        function smoothScrollTo(element, duration = 1000) {
+            const targetPosition = element.offsetTop - 80; // offset for fixed nav
+            const startPosition = window.pageYOffset;
+            const distance = targetPosition - startPosition;
+            let startTime = null;
+
+            function animation(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+                const run = ease(timeElapsed, startPosition, distance, duration);
+                window.scrollTo(0, run);
+                if (timeElapsed < duration) requestAnimationFrame(animation);
+            }
+
+            function ease(t, b, c, d) {
+                t /= d / 2;
+                if (t < 1) return c / 2 * t * t + b;
+                t--;
+                return -c / 2 * (t * (t - 2) - 1) + b;
+            }
+
+            requestAnimationFrame(animation);
+        }
+
+        // Handle Form Submit
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Terima kasih! Pesan Anda telah terkirim.');
+            toggleContact();
+            event.target.reset();
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('contactSidebar');
+            const contactBtn = document.querySelector('.contact-btn');
+
+            if (!sidebar.contains(event.target) && !contactBtn.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu and sub-menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger-btn');
+            const subMenu = document.getElementById('subMenu');
+
+            if (!menu.contains(event.target) && !hamburger.contains(event.target) && !subMenu.contains(event.target)) {
+                menu.classList.remove('active');
+                subMenu.classList.remove('active');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.skill-card, .timeline-item, .experience-item, .gallery-item');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(50px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.color = '#555';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = '#e91e63';
+                }
+            });
+        });
+
+        // Prevent nav links from default behavior
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+    </script>
+</body>
+</html>
